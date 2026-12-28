@@ -1,4 +1,7 @@
+// Same contract as before: VITE_API_URL is the backend origin,
+// "/api" is appended here. Localhost fallback for local development.
 export const base = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 export const createApi = (token) => async (path, method = "GET", body) => {
   const isForm = body instanceof FormData;
   const r = await fetch(base + "/api" + path, {
