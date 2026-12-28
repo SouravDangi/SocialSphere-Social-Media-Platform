@@ -14,8 +14,9 @@ export const LINKS = [
   ["profile", "Profile", UserIcon],
 ];
 
-// Phone bottom bar keeps the five most-used destinations.
-const MOBILE_KEYS = ["post", "reel", "people", "chat", "profile"];
+// Phone bottom bar: all main destinations, Stories included.
+// Notifications live in the top bar.
+const MOBILE_KEYS = ["post", "reel", "story", "people", "chat", "profile"];
 
 export function Sidebar({ page, onSelect, onLogout, me }) {
   return (
@@ -65,7 +66,7 @@ export function MobileChrome({ page, onSelect, onLogout, title }) {
       <nav className="bottom-nav" aria-label="Primary">
         {LINKS.filter(([key]) => MOBILE_KEYS.includes(key)).map(([key, label, Icon]) => (
           <button key={key} className={page === key ? "bottom-item active" : "bottom-item"} onClick={() => onSelect(key)}>
-            <Icon /> <span>{label}</span>
+            <Icon /> <span>{key === "chat" ? "Chats" : label}</span>
           </button>
         ))}
       </nav>

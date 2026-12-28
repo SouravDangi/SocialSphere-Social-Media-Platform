@@ -317,7 +317,7 @@ video.post-media { object-fit: contain; background: #111; }
   .mobile-title { font-weight: 700; color: var(--muted); margin-right: auto; }
   .mobile-top-actions { display: flex; }
   .bottom-nav {
-    display: grid; grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(6, 1fr);
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
     background: #fff; border-top: 1px solid var(--line);
     padding-bottom: env(safe-area-inset-bottom);
